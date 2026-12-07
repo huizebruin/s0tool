@@ -154,7 +154,7 @@ Contributions are welcome! Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** be
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 Copyright (c) 2021 - 2026 Huizebruin.nl / S0tool.nl
 
-**Brand & Trademarks:** While the firmware and configuration files are open source under the MIT License, the **S0tool** name, logos, and branding remain the property of [Huizebruin.nl](https://www.huizebruin.nl) / [S0tool.nl](https://s0tool.nl).
+**Brand & Trademarks:** While the firmware and configuration files are open source under the MIT License, the **S0tool** name, logos, and branding remain the property of [Huizebruin.nl](https://www.huizebruin.nl) / [S0tool.nl](https://s0tool.nl) — see [TRADEMARKS.md](TRADEMARKS.md).
 
 ---
 
