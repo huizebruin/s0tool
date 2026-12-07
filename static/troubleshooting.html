@@ -121,8 +121,8 @@
 
       <section>
         <h1>Troubleshooting</h1>
-        <p>Find solutions to common S0tool issues. For additional help, check the <a
-            href="https://github.com/huizebruin/s0tool" target="_blank" rel="noopener">GitHub README</a>.</p>
+        <p>Find solutions to common S0tool issues. For additional help, check the <a href="faq.html">FAQ</a>
+          or ask on <a href="https://discord.gg/AskpfnY" target="_blank" rel="noopener">Discord</a>.</p>
       </section>
 
       <section>
@@ -431,6 +431,9 @@
    Copy it directly to
   <code>packages/s0tool.yaml</code> in Home Assistant config folder.
 </p>
+<p>This example is for the <strong>Dutch Standard</strong> (<code>s0tool-standard</code>). Using the
+  <strong>English Standard</strong> (<code>s0tool-standard-eng</code>)? Use
+  <a href="https://github.com/huizebruin/s0tool/blob/main/packages/s0tool_standard_eng.yaml" target="_blank" rel="noopener"><code>packages/s0tool_standard_eng.yaml</code></a> instead.</p>
   <div class="yaml-block">
     <button class="copy-btn" onclick="copyYaml(this)">Copy YAML</button>
     <pre><code class="yaml"># s0tool_package:
@@ -440,7 +443,7 @@
 template:
   - sensor:
       - name: "current_energy_output"
-        state: "{{ (states('sensor.actual_energy') | int / 1000) | round(2) }}"
+        state: "{{ (states('sensor.actuele_energie') | int / 1000) | round(2) }}"
         icon: mdi:flash
         unit_of_measurement: "kW"
         unique_id: s0tool_W_to_kW
@@ -468,7 +471,7 @@ template:
         unique_id: s0tool_up_to_date
         state: >
           {% set a = states('sensor.s0tool_version_github') %}
-          {% set b = states('sensor.s0tool_version') %}
+          {% set b = states('sensor.s0tool_versie') %}
           {{ version(a) > version(b) }}
         device_class: update
 
