@@ -1,4 +1,4 @@
-iname: Build
+name: Build
 permissions:
   contents: read
   pull-requests: write
