@@ -1,4 +1,4 @@
-name: Build
+iname: Build
 permissions:
   contents: read
   pull-requests: write
@@ -32,7 +32,7 @@ jobs:
         esphome/kwh-water-test.yaml
         esphome/pulscounter_flux.yaml
         esphome/DSZ15DE-3x80A-water_eng.yaml
-      esphome-version: 2026.11.0
+      esphome-version: 2026.11.3
       release-summary: ${{ github.event_name == 'release' && github.event.release.body || '' }}
       release-url: ${{ github.event_name == 'release' && github.event.release.html_url || '' }}
       release-version: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
