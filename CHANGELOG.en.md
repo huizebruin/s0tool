@@ -9,6 +9,11 @@ A new release is created automatically when `project_version` in
 `esphome/components/basis.yaml` changes. Add a `## [x.y.z]` section here (and in `CHANGELOG.md`)
 first, otherwise the release fails with a clear error.
 
+## [Unreleased]
+
+### Changed
+- **`s0tool-dsz15de-water`:** the default pulse rate is now 1000 imp/kWh (was 2000), matching the S0 output of the Eltako DSZ15DE-3x80A. Existing devices keep their saved value: set "Pulse rate kWh" to 1000 yourself.
+
 ## [3.6.13] - 2026-11-22
 
 ### Added
