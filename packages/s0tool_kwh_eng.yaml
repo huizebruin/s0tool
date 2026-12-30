@@ -1,0 +1,65 @@
+# ============================================================================
+# FOR THE ENGLISH kWh METER  (firmware: s0tool-kwh-puls-eng, kWh meter only)
+# Using the English Standard with a water meter (s0tool-standard-eng)?
+# Use packages/s0tool_standard_eng.yaml instead. Do not use both files together.
+#
+# Copy this file to config/packages/ and add this to configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages/
+# ============================================================================
+#------------------------# s0tool template sensors. #------------------------#
+template:
+  # s0tool sensor watt to kW
+  - sensor:
+      - name: "current-energy-output"
+        unique_id: s0tool_W_to_kW_kwh_eng
+        state: "{{ (states('sensor.current_power') | float(0) / 1000) | round(2) }}"
+        availability: "{{ has_value('sensor.current_power') }}"
+        unit_of_measurement: "kW"
+        device_class: power
+        state_class: measurement
+        icon: mdi:flash
+
+  - binary_sensor:
+      - name: s0tool update available
+        unique_id: s0tool_up_to_date_kwh_eng
+        state: >
+          {% set a = states('sensor.s0tool_version_github') %}
+          {% set b = states('sensor.s0tool_version') %}
+          {{ version(a) > version(b) }}
+        availability: "{{ has_value('sensor.s0tool_version_github') and has_value('sensor.s0tool_version') }}"
+        device_class: update
+
+sensor:
+  - platform: rest
+    resource: https://api.github.com/repos/huizebruin/s0tool/releases/latest
+    name: s0tool_version_github
+    unique_id: s0tool_github_version_kwh_eng
+    value_template: '{{ value_json.tag_name }}'
+    scan_interval: 3600
+
+utility_meter:
+  s0_per_quarter_hour:
+    source: sensor.total_energy
+    cycle: quarter-hourly
+    unique_id: s0quarter_kwh_eng
+  s0_per_hour:
+    source: sensor.total_energy
+    cycle: hourly
+    unique_id: s0hour_kwh_eng
+  s0_per_day:
+    source: sensor.total_energy
+    cycle: daily
+    unique_id: s0daily_kwh_eng
+  s0_per_week:
+    source: sensor.total_energy
+    cycle: weekly
+    unique_id: s0week_kwh_eng
+  s0_per_month:
+    source: sensor.total_energy
+    cycle: monthly
+    unique_id: s0month_kwh_eng
+  s0_per_year:
+    source: sensor.total_energy
+    cycle: yearly
+    unique_id: s0year_kwh_eng

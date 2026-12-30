@@ -3,6 +3,7 @@
 # Using the Dutch Standard (s0tool-standard, entity IDs like sensor.actuele_energie)?
 # Use utility_meter/utility.yaml instead.
 # English Watermeter (s0tool-watermeter-eng)? Copy only the "water meter" part below.
+# English kWh Meter (s0tool-kwh-puls-eng)? Copy only the "solar panels" or "heat pump" part below.
 # ============================================================================
 #utility_meter:
 

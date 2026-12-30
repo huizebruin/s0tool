@@ -2,8 +2,8 @@
 # FOR THE ENGLISH STANDARD  (firmware: s0tool-standard-eng, entity IDs in English)
 # Using the Dutch Standard (s0tool-standard, entity IDs like sensor.actuele_energie)?
 # Use packages/s0tool_nl.yaml instead.
-# Using the English Watermeter without kWh (s0tool-watermeter-eng)?
-# Use packages/s0tool_watermeter_eng.yaml instead.
+# Water meter only (s0tool-watermeter-eng)? Use packages/s0tool_watermeter_eng.yaml instead.
+# kWh meter only (s0tool-kwh-puls-eng)? Use packages/s0tool_kwh_eng.yaml instead.
 #
 # Copy this file to config/packages/ and add this to configuration.yaml:
 #   homeassistant:

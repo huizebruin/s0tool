@@ -14,12 +14,12 @@ first, otherwise the release fails with a clear error.
 ### Added
 - **New configuration `s0tool-watermeter-eng`:** water meter only, with English entity names (`esphome/watermeter_eng.yaml`). Entity IDs match the water part of `s0tool-standard-eng` (for example `sensor.water_meter_total`).
 - **Home Assistant package for the English Watermeter:** `packages/s0tool_watermeter_eng.yaml` with utility meters, update notification and meter reading, without kWh sensors.
-- **Installation page:** new card for the English Watermeter.
-- The new configuration is added to `build.yml`, so the firmware and manifest are built automatically.
+- **New configuration `s0tool-kwh-puls-eng`:** kWh meter only, with English entity names (`esphome/S0-puls-kwhpuls_eng.yaml`), with its own Home Assistant package `packages/s0tool_kwh_eng.yaml`.
+- **Installation page:** new cards for the English Watermeter and the English kWh Meter.
+- The new configurations are added to `build.yml`, so the firmware and manifest are built automatically.
 
 ### Changed
 - **`s0tool-dsz15de-water`:** the default pulse rate is now 1000 imp/kWh (was 2000), matching the S0 output of the Eltako DSZ15DE-3x80A. Existing devices keep their saved value: set "Pulse rate kWh" to 1000 yourself.
-
 - **Installation page reorganised:** the English and Dutch versions are now separate, side by side, with more compact cards, an EN/NL label on the special configurations and the selected firmware shown above the Connect button.
 
 ### Fixed

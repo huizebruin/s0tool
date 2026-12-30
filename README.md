@@ -99,7 +99,7 @@ Order a ready-made S0tool from the **[Huizebruin Shop](https://www.huizebruin.nl
 
 ## ⚙️ Firmware Variants & Translations
 
-The **Standard** (water meter + kWh) and the **Watermeter only** firmware exist in a Dutch and an English version. Use the Home Assistant files that belong to **your** version — the entity IDs differ, so the files of one version do not work with the other.
+The **Standard** (water meter + kWh), the **Watermeter only** and the **kWh Meter only** firmware exist in a Dutch and an English version. Use the Home Assistant files that belong to **your** version — the entity IDs differ, so the files of one version do not work with the other.
 
 | | 🇳🇱 Dutch Standard | 🇬🇧 English Standard |
 |:---|:---|:---|
@@ -117,8 +117,16 @@ The **Standard** (water meter + kWh) and the **Watermeter only** firmware exist 
 | **Utility meters** | [`utility_meter/utility.yaml`](utility_meter/utility.yaml) (water part) | [`utility_meter/utility_eng.yaml`](utility_meter/utility_eng.yaml) (water part) |
 | **Meter reading action** | `meterstand_water` | `meter_reading_water` |
 
+| | 🇳🇱 Dutch kWh Meter | 🇬🇧 English kWh Meter |
+|:---|:---|:---|
+| **Firmware** | `s0tool-kwh-puls` | `s0tool-kwh-puls-eng` |
+| **Entity IDs** | `sensor.actuele_energie`, `sensor.totaal_opgebracht` | `sensor.current_power`, `sensor.total_energy` |
+| **HA package** | [`packages/s0tool_nl.yaml`](packages/s0tool_nl.yaml) (kWh part) | [`packages/s0tool_kwh_eng.yaml`](packages/s0tool_kwh_eng.yaml) |
+| **Utility meters** | [`utility_meter/utility.yaml`](utility_meter/utility.yaml) (kWh part) | [`utility_meter/utility_eng.yaml`](utility_meter/utility_eng.yaml) (kWh part) |
+| **Meter reading action** | `meterstand_kwh` | `meter_reading_kwh` |
+
 - **Entity name translations (NL / EN / DE / FR):** the files in [`s0tool_translations/`](s0tool_translations/) change only the *displayed* names of the Dutch firmware; the IDs stay the same. Setup: **[s0tool.nl/translations.html](https://s0tool.nl/translations.html)**.
-- **Other configurations:** kWh Meter only and special builds (DSZ12D, LEM022SJ, DSZ15DE, WSZ15D32A, SDM72D, S0 water meter, flow sensor, …) are in [`esphome/`](esphome/) and selectable in the [web installer](https://s0tool.nl/installation.html). These exist in one language only: Dutch, except DSZ15DE + water (`s0tool-dsz15de-water`), which has English entity names.
+- **Other configurations:** the special builds (DSZ12D, LEM022SJ, DSZ15DE, WSZ15D32A, SDM72D, S0 water meter, flow sensor, …) are in [`esphome/`](esphome/) and selectable in the [web installer](https://s0tool.nl/installation.html). These exist in one language only: Dutch, except DSZ15DE + water (`s0tool-dsz15de-water`), which has English entity names.
 
 ---
 
