@@ -15,6 +15,7 @@ sectie `## [x.y.z]` toe, anders mislukt de release met een duidelijke foutmeldin
 - **DIY-pagina:** vijf nieuwe aansluitschema's (water + kWh, alleen water, alleen kWh, 2-draads sensor en de kant-en-klare S0tool) vervangen de oude schema's en foto's.
 
 ### Opgelost
+- **Aansluitschema's:** de lijnen hebben nu in alle schema's de echte draadkleuren van de NPN-sensor: bruin is 5V, zwart is D2 (signaal) en blauw is GND.
 - **Cyble Sensor V2 en andere 2-draads sensoren (zoals een reedcontact):** de 10K-weerstand hoort tussen 5V en D2, net als bij de NPN-sensor, en niet tussen GND en D2. Aangepast op de DIY-pagina, de installatiepagina en in de README. Op de kant-en-klare S0tool zit de weerstand al op de print.
 - **NPN-sensor:** in twee oude schema's waren de zwarte en blauwe draad omgewisseld. Zwart is het signaal (D2), blauw is GND.
 
