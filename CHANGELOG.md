@@ -9,6 +9,15 @@ Een nieuwe release wordt automatisch gemaakt zodra `project_version` in
 `esphome/components/basis.yaml` verandert. Voeg dan eerst hier (en in `CHANGELOG.en.md`) een
 sectie `## [x.y.z]` toe, anders mislukt de release met een duidelijke foutmelding.
 
+## [Unreleased]
+
+### Gewijzigd
+- **DIY-pagina:** vijf nieuwe aansluitschema's (water + kWh, alleen water, alleen kWh, Cyble en de kant-en-klare S0tool) vervangen de oude schema's en foto's.
+
+### Opgelost
+- **Cyble Sensor V2:** de 10K-weerstand hoort tussen 5V en D2, net als bij de NPN-sensor, en niet tussen GND en D2. Aangepast op de DIY-pagina, de installatiepagina en in de README. Op de kant-en-klare S0tool zit de weerstand al op de print.
+- **NPN-sensor:** in twee oude schema's waren de zwarte en blauwe draad omgewisseld. Zwart is het signaal (D2), blauw is GND.
+
 ## [3.6.14] - 2026-12-30
 
 ### Toegevoegd
