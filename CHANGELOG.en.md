@@ -15,6 +15,7 @@ first, otherwise the release fails with a clear error.
 - **DIY page:** five new wiring diagrams (water + kWh, water only, kWh only, 2-wire sensor and the ready-made S0tool) replace the old diagrams and photos.
 
 ### Fixed
+- **Wiring diagrams:** the dots and names on the NPN sensor now have the real wire colours (brown, black, blue).
 - **Cyble Sensor V2 and other 2-wire sensors (such as a reed contact):** the 10K resistor belongs between 5V and D2, same as with the NPN sensor, not between GND and D2. Corrected on the DIY page, the installation page and in the README. On the ready-made S0tool the resistor is already on the board.
 - **NPN sensor:** two old diagrams had the black and blue wires swapped. Black is the signal (D2), blue is GND.
 
