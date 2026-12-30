@@ -4,6 +4,10 @@
 # Use packages/s0tool_nl.yaml instead.
 # Using the English Watermeter without kWh (s0tool-watermeter-eng)?
 # Use packages/s0tool_watermeter_eng.yaml instead.
+#
+# Copy this file to config/packages/ and add this to configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages/
 # ============================================================================
 # Check for updates https://gist.github.com/huizebruin/93552a7595cd74fc6206876fd1a359be
 #------------------------# s0tool template sensors. #------------------------#
@@ -54,46 +58,44 @@ sensor:
     scan_interval: 3600
 
 utility_meter:
-  energy:
-    s0_per_quarter_hour:
-      source: sensor.total_energy
-      cycle: quarter-hourly
-      unique_id: s0quarter_eng
-    s0_per_hour:
-      source: sensor.total_energy
-      cycle: hourly
-      unique_id: s0hour_eng      
-    s0_per_day:
-      source: sensor.total_energy
-      cycle: daily
-      unique_id: s0day_eng      
-    s0_per_week:
-      source: sensor.total_energy
-      cycle: weekly
-      unique_id: s0week_eng      
-    s0_per_month:
-      source: sensor.total_energy
-      cycle: monthly
-      unique_id: s0month_eng      
-  
-  water:
-    water_usage_per_quarter_hour:
-      source: sensor.water_meter_total
-      cycle: quarter-hourly
-      unique_id: waterquarter_eng
-    water_usage_per_hour:
-      source: sensor.water_meter_total
-      cycle: hourly
-      unique_id: waterhour_eng
-    water_usage_per_day:
-      source: sensor.water_meter_total
-      cycle: daily  
-      unique_id: waterdaily_eng  
-    water_usage_per_week:
-      source: sensor.water_meter_total
-      cycle: weekly
-      unique_id: waterweek_eng
-    water_usage_per_month:
-      source: sensor.water_meter_total
-      cycle: monthly
-      unique_id: watermonth_eng
+  s0_per_quarter_hour:
+    source: sensor.total_energy
+    cycle: quarter-hourly
+    unique_id: s0quarter_eng
+  s0_per_hour:
+    source: sensor.total_energy
+    cycle: hourly
+    unique_id: s0hour_eng
+  s0_per_day:
+    source: sensor.total_energy
+    cycle: daily
+    unique_id: s0day_eng
+  s0_per_week:
+    source: sensor.total_energy
+    cycle: weekly
+    unique_id: s0week_eng
+  s0_per_month:
+    source: sensor.total_energy
+    cycle: monthly
+    unique_id: s0month_eng
+
+  water_usage_per_quarter_hour:
+    source: sensor.water_meter_total
+    cycle: quarter-hourly
+    unique_id: waterquarter_eng
+  water_usage_per_hour:
+    source: sensor.water_meter_total
+    cycle: hourly
+    unique_id: waterhour_eng
+  water_usage_per_day:
+    source: sensor.water_meter_total
+    cycle: daily
+    unique_id: waterdaily_eng
+  water_usage_per_week:
+    source: sensor.water_meter_total
+    cycle: weekly
+    unique_id: waterweek_eng
+  water_usage_per_month:
+    source: sensor.water_meter_total
+    cycle: monthly
+    unique_id: watermonth_eng

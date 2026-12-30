@@ -145,32 +145,174 @@
   <div class="tip-box" style="margin-top:1rem;"><strong>Done!</strong> Home Assistant will auto-discover the S0tool under <em>Settings &rarr; Devices &amp; Services</em>.</div>
 </section>
 <section id="standard-configurations">
-  <h2>Standard Configurations</h2>
-  <div class="tip-box" style="margin-bottom:1rem;"><strong>Ordered a ready-made S0tool?</strong> Outside the Netherlands and Belgium it comes with <em>Standard (English entity names)</em> pre-installed. In the Netherlands and Belgium it comes with <em>Standard (Dutch entity names)</em>. The Standard and the Watermeter only are available in both a Dutch and an English version; the other configurations below are not.</div>
-  <div class="config-grid config-grid--standard">
-    <div class="config-card"><img src="./assets/npn-kwh-s0.jpg" alt="Standard"><h5>Standard (Dutch entity names)</h5><p>Watermeter (NPN) + kWh (50-100ms)</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A water meter and a kWh meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></div><ul class="cfg-examples"><li>Water: Elster V200, Itron Aquadis+, Sensus 620</li><li>kWh: any S0 meter</li></ul><div class="cfg-note">Default 2000 imp/kWh (10&ndash;4000)</div></div><input type="radio" name="type" value="s0tool-standard" id="r-std"><label for="r-std">Select</label></div>
-    <div class="config-card"><img src="./assets/npn-kwh-s0.jpg" alt="Standard English"><h5>Standard (English entity names)</h5><p>Watermeter (NPN) + kWh (50-100ms)</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A water meter and a kWh meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></div><ul class="cfg-examples"><li>Water: Elster V200, Itron Aquadis+, Sensus 620</li><li>kWh: any S0 meter</li></ul><div class="cfg-note">Same as Standard, but all entity names are in English &middot; default 2000 imp/kWh (10&ndash;4000)</div></div><input type="radio" name="type" value="s0tool-standard-eng" checked id="r-stde"><label for="r-stde">&#10003; Select</label></div>
-    <div class="config-card"><img src="./assets/npn.jpg" alt="Watermeter"><h5>Watermeter only (Dutch entity names)</h5><p>NPN sensor only</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A water meter only</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></div><ul class="cfg-examples"><li>Elster V200, Itron Aquadis+, Sensus 620, Zenner MNK-RP-N, Kamstrup Multical 21</li></ul><div class="cfg-note">Cyble sensor: add a 10 k&Omega; resistor between GND and D2</div></div><input type="radio" name="type" value="s0tool-watermeter" id="r-wm"><label for="r-wm">Select</label></div>
-    <div class="config-card"><img src="./assets/npn.jpg" alt="Watermeter English"><h5>Watermeter only (English entity names)</h5><p>NPN sensor only</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A water meter only</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></div><ul class="cfg-examples"><li>Elster V200, Itron Aquadis+, Sensus 620, Zenner MNK-RP-N, Kamstrup Multical 21</li></ul><div class="cfg-note">Same as Watermeter only, but all entity names are in English &middot; Cyble sensor: add a 10 k&Omega; resistor between GND and D2</div></div><input type="radio" name="type" value="s0tool-watermeter-eng" id="r-wme"><label for="r-wme">Select</label></div>
-    <div class="config-card"><img src="./assets/kwh-s0.png" alt="kWh"><h5>kWh Meter only</h5><p>S0 pulse input (50-100ms)</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A kWh meter only</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></div><ul class="cfg-examples"><li>SDM120D MID (1000 imp/kWh)</li><li>GreenBlue GB173 (2000 imp/kWh)</li><li>Any other S0 meter</li></ul><div class="cfg-note">Default 2000 imp/kWh (10&ndash;4000)</div></div><input type="radio" name="type" value="s0tool-kwh-puls" id="r-kwh"><label for="r-kwh">Select</label></div>
+  <h2>Choose your firmware</h2>
+  <p>First pick the language of the names in Home Assistant, then your meters. Both languages work the same; only the entity names and IDs differ.</p>
+  <div class="lang-columns">
+    <div class="lang-group lang-group--en" role="radiogroup" aria-labelledby="lang-en">
+      <h3 id="lang-en"><span class="lang-badge lang-badge--en">EN</span> English version</h3>
+      <p class="lang-example">Example: <code>sensor.water_meter_total</code></p>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-standard-eng" id="r-stde" checked>
+        <img src="./assets/npn-kwh-s0.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Standard</span>
+          <span class="cfg-use">Water meter + kWh meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></span>
+          <span class="cfg-note">Water: Elster V200, Itron Aquadis+, Sensus 620. kWh: any S0 meter, default 2000 imp/kWh (10&ndash;4000).</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-watermeter-eng" id="r-wme">
+        <img src="./assets/npn.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Watermeter only</span>
+          <span class="cfg-use">Water meter, no kWh meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></span>
+          <span class="cfg-note">Elster V200, Itron Aquadis+, Sensus 620, Zenner MNK-RP-N, Kamstrup Multical 21. Cyble sensor: add a 10 k&Omega; resistor between GND and D2.</span>
+        </span>
+      </label>
+    </div>
+    <div class="lang-group lang-group--nl" role="radiogroup" aria-labelledby="lang-nl">
+      <h3 id="lang-nl"><span class="lang-badge lang-badge--nl">NL</span> Dutch version <span lang="nl">(Nederlands)</span></h3>
+      <p class="lang-example">Example: <code>sensor.watermeter_totaal</code></p>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-standard" id="r-std">
+        <img src="./assets/npn-kwh-s0.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Standard</span>
+          <span class="cfg-use">Water meter + kWh meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></span>
+          <span class="cfg-note">Water: Elster V200, Itron Aquadis+, Sensus 620. kWh: any S0 meter, default 2000 imp/kWh (10&ndash;4000).</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-watermeter" id="r-wm">
+        <img src="./assets/npn.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Watermeter only</span>
+          <span class="cfg-use">Water meter, no kWh meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></span>
+          <span class="cfg-note">Elster V200, Itron Aquadis+, Sensus 620, Zenner MNK-RP-N, Kamstrup Multical 21. Cyble sensor: add a 10 k&Omega; resistor between GND and D2.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-kwh-puls" id="r-kwh">
+        <img src="./assets/kwh-s0.png" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">kWh Meter only</span>
+          <span class="cfg-use">kWh meter, no water meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></span>
+          <span class="cfg-note">SDM120D MID (1000 imp/kWh), GreenBlue GB173 (2000 imp/kWh) or any other S0 meter. Default 2000 imp/kWh (10&ndash;4000).</span>
+        </span>
+      </label>
+    </div>
   </div>
-  <div class="connect-btn-wrapper"><esp-web-install-button></esp-web-install-button></div>
+  <div class="connect-btn-wrapper">
+    <p class="selected-config">Selected: <strong class="selected-config-name">Standard (English)</strong></p>
+    <esp-web-install-button></esp-web-install-button>
+  </div>
+  <div class="tip-box"><strong>Ordered a ready-made S0tool?</strong> It comes with the <em>Standard</em> pre-installed: the Dutch version in the Netherlands and Belgium, the English version in all other countries.</div>
   <div style="text-align:center;"><button class="btn btn-secondary" id="show-special-btn"><i class="bi bi-chevron-down"></i> Show special configurations</button></div>
 </section>
 <section id="special-configurations" class="hidden">
   <h2>Special Configurations</h2>
+  <p>For specific meters. Each one exists in one language only: <span class="lang-badge lang-badge--en">EN</span> English or <span class="lang-badge lang-badge--nl">NL</span> Dutch entity names.</p>
   <div class="config-grid">
-    <div class="config-card special"><img src="./assets/dsz12d.jpg" alt="DSZ12D"><h5>DSZ12D</h5><p>Special config for DSZ12D</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">An Eltako DSZ12D</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></div><ul class="cfg-examples"><li>Eltako DSZ12D</li><li>S0 meters with short (&asymp;30&nbsp;ms) pulses</li></ul><div class="cfg-note">30&nbsp;ms filter &middot; default 1000 imp/kWh</div></div><input type="radio" name="type" value="s0tool-dsz12d" id="r-dsz12d"><label for="r-dsz12d">Select</label></div>
-    <div class="config-card special"><img src="./assets/lem022sj.jpg" alt="LEM022SJ"><h5>LEM022SJ</h5><p>400 impulse config</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A kWh meter with 400 imp/kWh</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></div><ul class="cfg-examples"><li>LEM022SJ</li><li>Any S0 meter with 400 imp/kWh</li></ul><div class="cfg-note">Adjustable 10&ndash;4000 imp/kWh</div></div><input type="radio" name="type" value="s0tool-lem022sj" id="r-lem022sj"><label for="r-lem022sj">Select</label></div>
-    <div class="config-card special"><img src="./assets/wsz15d32a.jpg" alt="wsz15d32a"><h5>wsz15d32a / Eltako DSZ15DE-3x80A + Water</h5><p>Combined config</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">An Eltako DSZ15DE-3x80A and a water meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></div><ul class="cfg-examples"><li>WSZ15D32A / Eltako DSZ15DE-3x80A</li><li>Water: NPN meter</li></ul><div class="cfg-note">30&nbsp;ms filter &middot; default 2000 imp/kWh</div></div><input type="radio" name="type" value="s0tool-wsz15d32a" id="r-wsz"><label for="r-wsz">Select</label></div>
-    <div class="config-card special"><img src="./assets/sdm72d.jpg" alt="sdm72d"><h5>sdm72d + Water</h5><p>Combined config</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">An Eastron SDM72D and a water meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></div><ul class="cfg-examples"><li>Eastron SDM72D</li><li>Water: NPN meter</li></ul><div class="cfg-note">35&nbsp;ms filter &middot; default 2000 imp/kWh</div></div><input type="radio" name="type" value="s0tool-sdm72d" id="r-sdm"><label for="r-sdm">Select</label></div>
-    <div class="config-card special"><img src="./assets/nopicturefound.png" alt="S0 Water"><h5>S0 Watermeter</h5><p>Special S0 config</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A water meter with S0 output</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (S0)</span></div><ul class="cfg-examples"><li>Water meters with an S0 pulse output instead of NPN</li></ul><div class="cfg-note">Adjustable pulse value</div></div><input type="radio" name="type" value="s0tool-s0-watermeter" id="r-s0wm"><label for="r-s0wm">Select</label></div>
-    <div class="config-card special"><img src="./assets/npn-kwh-s0.jpg" alt="Internal"><h5>Puls Water Internal</h5><p>Internal resistor D2 &amp; D5</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">Pulse meters without external resistor</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (pull-up)</span></div><div class="cfg-note">Uses the internal pull-up on D2 &amp; D5</div></div><input type="radio" name="type" value="s0tool-standard-internal" id="r-pwi"><label for="r-pwi">Select</label></div>
-    <div class="config-card special"><img src="./assets/nopicturefound.png" alt="Test"><h5>KWH + Water Test</h5><p>Debug mode D2 &amp; D5</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A wiring or pulse problem to debug</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (test)</span></div><div class="cfg-note">Troubleshooting only, not for daily use</div></div><input type="radio" name="type" value="s0tool-kwh-water-test" id="r-kwt"><label for="r-kwt">Select</label></div>
-    <div class="config-card special"><img src="./assets/nopicturefound.png" alt="Flux std"><h5>Standard Flux</h5><p>Dekaim Flussostato Acqua</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">A flow sensor and a kWh meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Flow &middot; D2</span></div><ul class="cfg-examples"><li>Dekaim Flussostato Acqua</li><li>kWh: any S0 meter</li></ul><div class="cfg-note">Flow in L/min &middot; default 7.5 pulses per L/min</div></div><input type="radio" name="type" value="s0tool-standard-flux" id="r-sf"><label for="r-sf">Select</label></div>
-    <div class="config-card special"><img src="./assets/eltako-dsz15-kwh-meter-4178547.webp" alt="DSZ15DE"><h5>DSZ15DE-3x80A-water</h5><p>DSZ15DE-3x80A and water</p><div class="config-info"><div class="cfg-label">Use this if you have</div><div class="cfg-use">An Eltako DSZ15DE-3x80A and a water meter</div><div class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></div><ul class="cfg-examples"><li>DSZ15DE</li><li>S0 meters with short (&asymp;30&nbsp;ms) pulses</li></ul><div class="cfg-note">30&nbsp;ms filter &middot; default 1000 imp/kWh (10&ndash;4000)</div></div><input type="radio" name="type" value="s0tool-dsz15de-water" id="r-DSZ15DE"><label for="r-DSZ15DE">Select</label></div>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-dsz15de-water" id="r-DSZ15DE">
+        <img src="./assets/eltako-dsz15-kwh-meter-4178547.webp" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Eltako DSZ15DE-3x80A + Water<span class="lang-badge lang-badge--en">EN</span></span>
+          <span class="cfg-use">Eltako DSZ15DE-3x80A and a water meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></span>
+          <span class="cfg-note">30&nbsp;ms filter, default 1000 imp/kWh (10&ndash;4000). For S0 meters with short (&asymp;30&nbsp;ms) pulses.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-wsz15d32a" id="r-wsz">
+        <img src="./assets/wsz15d32a.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">WSZ15D32A / Eltako DSZ15DE-3x80A + Water<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">WSZ15D32A or DSZ15DE-3x80A and a water meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></span>
+          <span class="cfg-note">30&nbsp;ms filter, default 2000 imp/kWh.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-sdm72d" id="r-sdm">
+        <img src="./assets/sdm72d.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">SDM72D + Water<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Eastron SDM72D and a water meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (NPN)</span></span>
+          <span class="cfg-note">35&nbsp;ms filter, default 2000 imp/kWh.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-dsz12d" id="r-dsz12d">
+        <img src="./assets/dsz12d.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">DSZ12D<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Eltako DSZ12D</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></span>
+          <span class="cfg-note">30&nbsp;ms filter, default 1000 imp/kWh. For S0 meters with short (&asymp;30&nbsp;ms) pulses.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-lem022sj" id="r-lem022sj">
+        <img src="./assets/lem022sj.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">LEM022SJ<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">kWh meter with 400 imp/kWh</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span></span>
+          <span class="cfg-note">Adjustable 10&ndash;4000 imp/kWh.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-s0-watermeter" id="r-s0wm">
+        <img src="./assets/nopicturefound.png" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">S0 Watermeter<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Water meter with an S0 output instead of NPN</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--water">Water &middot; D2 (S0)</span></span>
+          <span class="cfg-note">Adjustable pulse value.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-standard-internal" id="r-pwi">
+        <img src="./assets/npn-kwh-s0.jpg" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Puls Water Internal<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Pulse meters without external resistor</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (pull-up)</span></span>
+          <span class="cfg-note">Uses the internal pull-up on D2 &amp; D5.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-standard-flux" id="r-sf">
+        <img src="./assets/nopicturefound.png" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">Standard Flux<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Flow sensor and a kWh meter</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Flow &middot; D2</span></span>
+          <span class="cfg-note">Dekaim Flussostato Acqua. Flow in L/min, default 7.5 pulses per L/min.</span>
+        </span>
+      </label>
+      <label class="config-card">
+        <input type="radio" name="type" value="s0tool-kwh-water-test" id="r-kwt">
+        <img src="./assets/nopicturefound.png" alt="" loading="lazy">
+        <span class="cfg-body">
+          <span class="cfg-title">kWh + Water Test<span class="lang-badge lang-badge--nl">NL</span></span>
+          <span class="cfg-use">Debug a wiring or pulse problem</span>
+          <span class="cfg-tags"><span class="cfg-tag cfg-tag--kwh">kWh &middot; D5 (S0)</span><span class="cfg-tag cfg-tag--water">Water &middot; D2 (test)</span></span>
+          <span class="cfg-note">Troubleshooting only, not for daily use.</span>
+        </span>
+      </label>
   </div>
-  <div class="connect-btn-wrapper"><esp-web-install-button></esp-web-install-button></div>
+  <div class="connect-btn-wrapper">
+    <p class="selected-config">Selected: <strong class="selected-config-name">Standard (English)</strong></p>
+    <esp-web-install-button></esp-web-install-button>
+  </div>
 </section>
 <section>
   <h2>Connect to Home Assistant</h2>
@@ -219,7 +361,9 @@ document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('esp-web-install-button').forEach(function(b) { b.manifest='./' + r.value + '/manifest.json'; });
       document.querySelectorAll('.config-card').forEach(function(c) { c.classList.remove('selected'); });
       var card = r.closest('.config-card'); if (card) card.classList.add('selected');
-      document.querySelectorAll('.config-card label').forEach(function(l) { l.textContent = l.htmlFor===r.id ? '\u2713 Selected' : 'Select'; });
+      var badge = card.querySelector('.lang-badge') || card.closest('.lang-group').querySelector('.lang-badge');
+      var name = card.querySelector('.cfg-title').firstChild.textContent + (badge.textContent === 'EN' ? ' (English)' : ' (Dutch)');
+      document.querySelectorAll('.selected-config-name').forEach(function(n) { n.textContent = name; });
       /* Track config selection */
       if (window.umami) umami.track('config_selected', { config: r.value });
     });
@@ -228,15 +372,11 @@ document.addEventListener('DOMContentLoaded', function() {
   var ch = document.querySelector('input[name="type"]:checked');
   if (ch) ch.dispatchEvent(new Event('change'));
 
-  document.querySelectorAll('.config-card').forEach(function(c) {
-    c.addEventListener('click', function() { var r=c.querySelector('input[type="radio"]'); if(r){r.checked=true;r.dispatchEvent(new Event('change'));} });
-  });
-
   /* ── Show/hide specials ── */
   var sb = document.getElementById('show-special-btn');
   if (sb) sb.addEventListener('click', function() {
     var sp = document.getElementById('special-configurations');
-    sp.classList.toggle('hidden'); document.body.classList.toggle('show-special');
+    sp.classList.toggle('hidden');
     this.innerHTML = sp.classList.contains('hidden') ? '<i class="bi bi-chevron-down"></i> Show special configurations' : '<i class="bi bi-chevron-up"></i> Hide special configurations';
     if (!sp.classList.contains('hidden')) sp.scrollIntoView({behavior:'smooth'});
     if (window.umami) umami.track('show_special_configs');

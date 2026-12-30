@@ -2,8 +2,11 @@
 # VOOR DE NEDERLANDSE STANDAARD / FOR THE DUTCH STANDARD
 # (firmware: s0tool-standard, entity IDs like sensor.actuele_energie)
 # Using the English Standard (s0tool-standard-eng)? Use packages/s0tool_standard_eng.yaml instead.
+#
+# Kopieer dit bestand naar config/packages/ en zet in configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages/
 # ============================================================================
-#s0tool_package:
 # Check for updates https://gist.github.com/huizebruin/93552a7595cd74fc6206876fd1a359be
 #------------------------# s0tool template sensoren. #------------------------#
 # s0tool sensor watt naar kw
@@ -52,46 +55,44 @@ sensor:
     scan_interval: 3600
 
 utility_meter:
-  energy:
-    s0_per_kwartier:
-      source: sensor.totaal_opgebracht
-      cycle: quarter-hourly
-      unique_id: s0quarter
-    s0_per_uur:
-      source: sensor.totaal_opgebracht
-      cycle: hourly
-      unique_id: s0hour      
-    s0_per_dag:
-      source: sensor.totaal_opgebracht
-      cycle: daily
-      unique_id: s0day      
-    s0_per_week:
-      source: sensor.totaal_opgebracht
-      cycle: weekly
-      unique_id: s0week      
-    s0_per_maand:
-      source: sensor.totaal_opgebracht
-      cycle: monthly
-      unique_id: s0month      
-  
-  water:
-    waterverbruik_per_kwartier:
-      source: sensor.watermeter_totaal
-      cycle: quarter-hourly
-      unique_id: waterquarter
-    waterverbruik_per_uur:
-      source: sensor.watermeter_totaal
-      cycle: hourly
-      unique_id: waterhour
-    waterverbruik_per_dag:
-      source: sensor.watermeter_totaal
-      cycle: daily  
-      unique_id: waterdaily  
-    waterverbruik_per_week:
-      source: sensor.watermeter_totaal
-      cycle: weekly
-      unique_id: waterweek
-    waterverbruik_per_maand:
-      source: sensor.watermeter_totaal
-      cycle: monthly
-      unique_id: watermonth
+  s0_per_kwartier:
+    source: sensor.totaal_opgebracht
+    cycle: quarter-hourly
+    unique_id: s0quarter
+  s0_per_uur:
+    source: sensor.totaal_opgebracht
+    cycle: hourly
+    unique_id: s0hour
+  s0_per_dag:
+    source: sensor.totaal_opgebracht
+    cycle: daily
+    unique_id: s0day
+  s0_per_week:
+    source: sensor.totaal_opgebracht
+    cycle: weekly
+    unique_id: s0week
+  s0_per_maand:
+    source: sensor.totaal_opgebracht
+    cycle: monthly
+    unique_id: s0month
+
+  waterverbruik_per_kwartier:
+    source: sensor.watermeter_totaal
+    cycle: quarter-hourly
+    unique_id: waterquarter
+  waterverbruik_per_uur:
+    source: sensor.watermeter_totaal
+    cycle: hourly
+    unique_id: waterhour
+  waterverbruik_per_dag:
+    source: sensor.watermeter_totaal
+    cycle: daily
+    unique_id: waterdaily
+  waterverbruik_per_week:
+    source: sensor.watermeter_totaal
+    cycle: weekly
+    unique_id: waterweek
+  waterverbruik_per_maand:
+    source: sensor.watermeter_totaal
+    cycle: monthly
+    unique_id: watermonth
