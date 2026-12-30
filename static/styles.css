@@ -340,7 +340,8 @@ tr:hover td { background: var(--surface); color: var(--text); }
 
 /* ── Config grid (installation) ───────────────────────────────── */
 .config-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.config-grid.config-grid--standard { grid-template-columns: repeat(2, 1fr); } /* 4 cards: 2 x 2 */
+.config-grid.config-grid--standard { grid-template-columns: repeat(2, 1fr); }
+.config-grid--standard .config-card:last-child:nth-child(odd) { grid-column: 1 / -1; } /* odd number of cards: last one full width */
 .config-card {
   background: var(--bg3); border: 2px solid var(--border); border-radius: var(--radius);
   padding: 1rem; text-align: center; cursor: pointer; transition: all var(--transition);

@@ -2,6 +2,8 @@
 # FOR THE ENGLISH STANDARD  (firmware: s0tool-standard-eng, entity IDs in English)
 # Using the Dutch Standard (s0tool-standard, entity IDs like sensor.actuele_energie)?
 # Use packages/s0tool_nl.yaml instead.
+# Using the English Watermeter without kWh (s0tool-watermeter-eng)?
+# Use packages/s0tool_watermeter_eng.yaml instead.
 # ============================================================================
 # Check for updates https://gist.github.com/huizebruin/93552a7595cd74fc6206876fd1a359be
 #------------------------# s0tool template sensors. #------------------------#
