@@ -147,12 +147,15 @@
       </section>
 
       <section>
-        <h2><i class="bi bi-arrow-left-right" style="color:var(--accent);"></i> Alternative: Cyble Sensor V2</h2>
-        <p>Can't get hold of a 5V NPN sensor? A <strong>Cyble Sensor V2</strong> (2 wires) works with S0tool too. The
-          resistor goes in the same place as with the NPN sensor.</p>
+        <h2><i class="bi bi-arrow-left-right" style="color:var(--accent);"></i> Alternative: 2-Wire Sensor (Cyble, Reed Contact)</h2>
+        <p>Can't get hold of a 5V NPN sensor? Or does your water meter already have a pulse output? Every <strong>2-wire
+          pulse sensor</strong> that switches to GND works with S0tool too, such as the <strong>Cyble Sensor V2</strong> or
+          a water meter with a <strong>reed contact</strong>. The resistor goes in the same place as with the NPN sensor.</p>
         <ol>
           <li>Connect the 10K&#8486; resistor between <code>5V</code> and <code>D2</code>.</li>
-          <li>Connect the sensor's two wires to <code>D2</code> and <code>GND</code>, not to <code>5V</code>.</li>
+          <li>Connect the sensor's two wires to <code>D2</code> and <code>GND</code>, not to <code>5V</code>. With a
+            reed contact the order does not matter. Are the wires marked + and &minus;? Then + goes to <code>D2</code> and
+            &minus; to <code>GND</code>.</li>
         </ol>
         <div class="tip-box"><strong>Ready-made S0tool?</strong> The resistor is already on the board. Only connect the
           two wires to <code>D2</code> and <code>GND</code>.</div>
@@ -216,8 +219,8 @@
           <figcaption><strong>kWh meter only</strong> (S0)</figcaption>
         </figure>
         <figure class="wiring-figure">
-          <a href="./assets/s0tool-wiring-diy-cyble.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-cyble.svg" width="1400" height="920" alt="Wemos D1 Mini with a Cyble Sensor V2 on D2 and GND" loading="lazy"></a>
-          <figcaption><strong>Cyble Sensor V2</strong></figcaption>
+          <a href="./assets/s0tool-wiring-diy-2-wire.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-2-wire.svg" width="1400" height="920" alt="Wemos D1 Mini with a 2-wire sensor on D2 and GND" loading="lazy"></a>
+          <figcaption><strong>2-wire water meter</strong> (Cyble, reed contact)</figcaption>
         </figure>
         </div>
       </section>
