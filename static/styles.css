@@ -1400,3 +1400,13 @@ main p a:not(.btn), main li a:not(.btn):not(.wiki-card), main .faq-a a, .custom-
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ── Wiring diagrams (diyorbuy) ───────────────────────────────── */
+.wiring-figure { margin: 1rem 0; }
+.wiring-figure a { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color var(--transition); }
+.wiring-figure a:hover, .wiring-figure a:focus-visible { border-color: var(--accent); }
+.wiring-figure img { display: block; width: 100%; height: auto; }
+.wiring-figure figcaption { margin-top: 0.4rem; font-size: 0.88rem; text-align: center; color: var(--text-dim); }
+.wiring-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.wiring-grid .wiring-figure { margin: 0; }
+@media (max-width: 700px) { .wiring-grid { grid-template-columns: minmax(0, 1fr); } }

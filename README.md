@@ -88,12 +88,12 @@ Order a ready-made S0tool from the **[Huizebruin Shop](https://www.huizebruin.nl
 
 - **Wemos D1 Mini (ESP8266)**
 - **5V NPN proximity sensor** (`LJ18A3-8-Z/BX-5V` recommended) on `D2`, with a **10KΩ resistor** between `5V` and `D2`
-- **Cyble Sensor V2** (alternative) on `D2` and `GND`, with a **10KΩ resistor** between `GND` and `D2`
-- **S0 kWh pulse input** on `D5`
+- **2-wire pulse sensor** (alternative, e.g. Cyble Sensor V2 or a reed contact) on `D2` and `GND`, with a **10KΩ resistor** between `5V` and `D2`, same as NPN (ready-made S0tool: already on the board)
+- **S0 kWh pulse input**: port 20 on `5V`, port 21 on `D5`, with a **10KΩ resistor** between `GND` and `D5`
 
-| DIY Wiring | NPN Sensor Connection | Cyble Sensor V2 Connection |
+| DIY: water + kWh | Ready-made S0tool | DIY: 2-wire sensor (Cyble, reed contact) |
 |:---:|:---:|:---:|
-| ![DIY Wiring](./static/assets/npn-watermeter-wemosd1.png) | ![NPN Connection](./static/assets/s0tool-watermeter.jpg) | ![Cyble Connection](./static/assets/s0tool-cyble-sensor-v2.jpg) |
+| ![DIY wiring](./static/assets/s0tool-wiring-diy-water-kwh.svg) | ![Ready-made wiring](./static/assets/s0tool-wiring-ready-made.svg) | ![2-wire sensor wiring](./static/assets/s0tool-wiring-diy-2-wire.svg) |
 
 ---
 

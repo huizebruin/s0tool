@@ -134,10 +134,10 @@
         <p>Use a Wemos D1 Mini (ESP8266) with a 5V NPN proximity sensor and a 10K&#8486; resistor — total cost under
           €10. Perfect for DIY enthusiasts and hobbyists.</p>
         <ol>
-          <li>Connect one end of the 10K&#8486; resistor to <code>5V</code>.</li>
-          <li>Connect the other end to <code>D2</code>.</li>
-          <li>Attach <code>D2</code> to the signal wire of the NPN sensor.</li>
-          <li>Connect the sensor's GND wire to <code>GND</code>.</li>
+          <li>Connect the 10K&#8486; resistor between <code>5V</code> and <code>D2</code>.</li>
+          <li>Connect the <strong>brown</strong> sensor wire to <code>5V</code>.</li>
+          <li>Connect the <strong>black</strong> sensor wire (signal) to <code>D2</code>.</li>
+          <li>Connect the <strong>blue</strong> sensor wire to <code>GND</code>.</li>
         </ol>
         <div class="warn-box">
           <strong>Note:</strong> Compatible only with <strong>Wemos D1 Mini V1 or V3.0 (ESP8266)</strong>. You will also
@@ -147,18 +147,18 @@
       </section>
 
       <section>
-        <h2><i class="bi bi-arrow-left-right" style="color:var(--accent);"></i> Alternative: Cyble Sensor V2</h2>
-        <p>Can't get hold of a 5V NPN sensor? A <strong>Cyble Sensor V2</strong> reed switch works with S0tool too —
-          it just needs the pull-up resistor wired the other way around.</p>
+        <h2><i class="bi bi-arrow-left-right" style="color:var(--accent);"></i> Alternative: 2-Wire Sensor (Cyble, Reed Contact)</h2>
+        <p>Can't get hold of a 5V NPN sensor? Or does your water meter already have a pulse output? Every <strong>2-wire
+          pulse sensor</strong> that switches to GND works with S0tool too, such as the <strong>Cyble Sensor V2</strong> or
+          a water meter with a <strong>reed contact</strong>. The resistor goes in the same place as with the NPN sensor.</p>
         <ol>
-          <li>Connect the 10K&#8486; resistor between <code>GND</code> and <code>D2</code> (not <code>5V</code> and
-            <code>D2</code> as with the NPN sensor above).</li>
-          <li>Connect the Cyble sensor's two wires to <code>D2</code> and <code>GND</code>.</li>
+          <li>Connect the 10K&#8486; resistor between <code>5V</code> and <code>D2</code>.</li>
+          <li>Connect the sensor's two wires to <code>D2</code> and <code>GND</code>, not to <code>5V</code>. With a
+            reed contact the order does not matter. Are the wires marked + and &minus;? Then + goes to <code>D2</code> and
+            &minus; to <code>GND</code>.</li>
         </ol>
-        <div class="warn-box">
-          <strong>Note:</strong> The resistor placement for the Cyble sensor is different from the standard NPN
-          wiring — double-check your connections before powering on.
-        </div>
+        <div class="tip-box"><strong>Ready-made S0tool?</strong> The resistor is already on the board. Only connect the
+          two wires to <code>D2</code> and <code>GND</code>.</div>
       </section>
 
       <section>
@@ -201,107 +201,28 @@
       </section>
 
 
-<style>
-  /* This creates the zoom effect */
-  .schema-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem;
-    text-align: center;
-    overflow: hidden;
-    /* Keeps the zoom inside the card */
-  }
-
-  .schema-card:hover {
-    transform: translateY(-5px);
-    /* Lifts the card up slightly */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    border-color: var(--accent) !important;
-  }
-
-  .img-container {
-    display: block;
-    overflow: hidden;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-  }
-
-  .img-container img {
-    transition: transform 0.4s ease;
-    width: 100%;
-    display: block;
-  }
-
-  /* The actual zoom on the image */
-  .schema-card:hover .img-container img {
-    transform: scale(1.15);
-  }
-</style>
-
-<section>
-  <h2><i class="bi bi-diagram-3" style="color:var(--accent);"></i> Wiring Schematics</h2>
-  <div
-    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
-
-    <div class="schema-card">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Water Meter (NPN)</h3>
-      <a href="./assets/s0tool-npn-water.png" target="_blank" class="img-container">
-        <img src="./assets/s0tool-npn-water.png" alt="Water meter schematic">
-      </a>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Connection to <strong>D2</strong> with a 10K resistor.
-      </p>
-    </div>
-
-    <div class="schema-card">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">kWh Meter (S0)</h3>
-      <a href="./assets/s0tool-s0 port.png" target="_blank" class="img-container">
-        <img src="./assets/s0tool-s0 port.png" alt="kWh Meter schematic">
-      </a>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Connection to <strong>D5</strong> (Ports 20/21).</p>
-    </div>
-
-    <div class="schema-card">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Complete S0tool PCB</h3>
-      <a href="./assets/s0tool-complete.png" target="_blank" class="img-container">
-        <img src="./assets/s0tool-complete.png" alt="S0tool PCB detail">
-      </a>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Detailed overview of s0 port and npn connections.</p>
-    </div>
-
-    <div class="schema-card">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">NPN Sensor Connection</h3>
-      <a href="./assets/s0tool-watermeter.jpg" target="_blank" class="img-container">
-        <img src="./assets/s0tool-watermeter.jpg" alt="S0tool with NPN proximity sensor connected" loading="lazy">
-      </a>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">NPN sensor signal to <strong>D2</strong> with a 10K resistor between <strong>5V</strong> and <strong>D2</strong>.</p>
-    </div>
-
-    <div class="schema-card">
-      <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Cyble Sensor V2 Connection</h3>
-      <a href="./assets/s0tool-cyble-sensor-v2.jpg" target="_blank" class="img-container">
-        <img src="./assets/s0tool-cyble-sensor-v2.jpg" alt="S0tool with Cyble Sensor V2 connected" loading="lazy">
-      </a>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Cyble Sensor V2 to <strong>D2</strong> and <strong>GND</strong>, with a 10K resistor between <strong>GND</strong> and <strong>D2</strong>.</p>
-    </div>
-
-  </div>
-      <center>
-        <p style="text-align:center;font-size:0.85rem;margin-top:0.5rem;">Click image to enlarge</p>
-      </center>
-
-</section>
-
-
-
-      <section>
-        <h2><i class="bi bi-diagram-3" style="color:var(--accent);"></i> Wiring Schematic wemos d1 and npn sensor</h2>
-        <a href="./assets/npn-watermeter-wemosd1.png" target="_blank">
-          <img src="./assets/npn-watermeter-wemosd1.png" alt="S0tool DIY Wiring Diagram"
-            style="max-width:280px;width:100%;border-radius:var(--radius);border:1px solid var(--border);display:block;margin:0 auto;">
-        </a>
-        <p style="text-align:center;font-size:0.85rem;margin-top:0.5rem;">Click image to enlarge</p>
+      <section id="wiring">
+        <h2><i class="bi bi-diagram-3" style="color:var(--accent);"></i> Wiring Diagrams: Build It Yourself</h2>
+        <p>Pick the drawing that matches your meters. The wire colour shows the function: red is 5V, black is GND, blue
+          is D2 and green is D5. Click a drawing to enlarge it.</p>
+        <figure class="wiring-figure">
+          <a href="./assets/s0tool-wiring-diy-water-kwh.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-water-kwh.svg" width="1400" height="920" alt="Wemos D1 Mini with an NPN water meter on D2 and a kWh meter on D5" loading="lazy"></a>
+          <figcaption><strong>Water meter + kWh meter.</strong> Two 10K resistors: 5V&ndash;D2 and GND&ndash;D5.</figcaption>
+        </figure>
+        <div class="wiring-grid">
+        <figure class="wiring-figure">
+          <a href="./assets/s0tool-wiring-diy-npn.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-npn.svg" width="1400" height="920" alt="Wemos D1 Mini with an NPN sensor: brown to 5V, black to D2, blue to GND" loading="lazy"></a>
+          <figcaption><strong>Water meter only</strong> (NPN)</figcaption>
+        </figure>
+        <figure class="wiring-figure">
+          <a href="./assets/s0tool-wiring-diy-kwh.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-kwh.svg" width="1400" height="920" alt="Wemos D1 Mini with a kWh meter: port 20 to 5V, port 21 to D5" loading="lazy"></a>
+          <figcaption><strong>kWh meter only</strong> (S0)</figcaption>
+        </figure>
+        <figure class="wiring-figure">
+          <a href="./assets/s0tool-wiring-diy-2-wire.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-diy-2-wire.svg" width="1400" height="920" alt="Wemos D1 Mini with a 2-wire sensor on D2 and GND" loading="lazy"></a>
+          <figcaption><strong>2-wire water meter</strong> (Cyble, reed contact)</figcaption>
+        </figure>
+        </div>
       </section>
 
       <section>
@@ -319,6 +240,10 @@
           The <strong>Standard</strong> (water meter + kWh), the <strong>Watermeter only</strong> and the
           <strong>kWh Meter only</strong> are available in a Dutch and an English version;
           all other configurations are not.</div>
+        <figure class="wiring-figure">
+          <a href="./assets/s0tool-wiring-ready-made.svg" target="_blank" rel="noopener"><img src="./assets/s0tool-wiring-ready-made.svg" width="1400" height="920" alt="Ready-made S0tool: NPN sensor on GND, D2 and 5V, kWh meter on D5 and 5V" loading="lazy"></a>
+          <figcaption><strong>Ready-made S0tool.</strong> The 10K resistors are already on the board.</figcaption>
+        </figure>
         <a href="https://www.huizebruin.nl/product/s0tool/" target="_blank" rel="noopener" class="btn btn-primary"
           style="margin-top:0.8rem;display:inline-flex;">
           <i class="bi bi-bag-check"></i> Order from Huizebruin Shop
@@ -333,6 +258,7 @@
           <li>Connect <code>5V</code> to port 20 of the S0 terminal.</li>
           <li>Connect <code>D5</code> to port 21 of the S0 terminal.</li>
         </ol>
+        <p>Do not swap ports 20 and 21. See the <a href="#wiring">wiring diagrams</a>.</p>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
           <img src="./assets/kwh_Meter_Pulse.jpg" alt="S0 kWh Connection"
             style="max-width:200px;width:100%;border-radius:var(--radius);border:1px solid var(--border);">
