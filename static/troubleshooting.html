@@ -421,19 +421,27 @@
   <pre><code class="yaml">utility_meter: !include utility_meter/utility.yaml</code></pre>
   <p><a href="https://github.com/huizebruin/s0tool/blob/main/utility_meter/utility.yaml" target="_blank"
       rel="noopener">View the full utility.yaml on GitHub →</a></p>
+  <p>Using firmware with English entity names? Use
+  <a href="https://github.com/huizebruin/s0tool/blob/main/utility_meter/utility_eng.yaml" target="_blank" rel="noopener"><code>utility_meter/utility_eng.yaml</code></a>
+  instead. For the English Watermeter (<code>s0tool-watermeter-eng</code>) copy only the water meter part,
+  for the English kWh Meter (<code>s0tool-kwh-puls-eng</code>) only the solar panels or heat pump part.</p>
 
   <h3>Automatic Update Notifications & Sensors</h3>
   
       <p>Include this package in <code>configuration.yaml</code>:</p>
       <pre><code class="yaml">homeassistant:
-        packages: !include_dir_merge_named packages/</code></pre>
+        packages: !include_dir_named packages/</code></pre>
 <p>Use the following YAML package for S0tool sensors and update checks.
    Copy it directly to
   <code>packages/s0tool.yaml</code> in Home Assistant config folder.
 </p>
 <p>This example is for the <strong>Dutch Standard</strong> (<code>s0tool-standard</code>). Using the
   <strong>English Standard</strong> (<code>s0tool-standard-eng</code>)? Use
-  <a href="https://github.com/huizebruin/s0tool/blob/main/packages/s0tool_standard_eng.yaml" target="_blank" rel="noopener"><code>packages/s0tool_standard_eng.yaml</code></a> instead.</p>
+  <a href="https://github.com/huizebruin/s0tool/blob/main/packages/s0tool_standard_eng.yaml" target="_blank" rel="noopener"><code>packages/s0tool_standard_eng.yaml</code></a> instead.
+  Using the <strong>English Watermeter</strong> without kWh (<code>s0tool-watermeter-eng</code>)? Use
+  <a href="https://github.com/huizebruin/s0tool/blob/main/packages/s0tool_watermeter_eng.yaml" target="_blank" rel="noopener"><code>packages/s0tool_watermeter_eng.yaml</code></a>.
+  Using the <strong>English kWh Meter</strong> without water (<code>s0tool-kwh-puls-eng</code>)? Use
+  <a href="https://github.com/huizebruin/s0tool/blob/main/packages/s0tool_kwh_eng.yaml" target="_blank" rel="noopener"><code>packages/s0tool_kwh_eng.yaml</code></a>.</p>
   <div class="yaml-block">
     <button class="copy-btn" onclick="copyYaml(this)">Copy YAML</button>
     <pre><code class="yaml"># s0tool_package:

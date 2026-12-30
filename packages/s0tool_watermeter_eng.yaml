@@ -1,0 +1,66 @@
+# ============================================================================
+# FOR THE ENGLISH WATERMETER  (firmware: s0tool-watermeter-eng, water meter only)
+# Using the English Standard with a kWh meter (s0tool-standard-eng)?
+# Use packages/s0tool_standard_eng.yaml instead. Do not use both files together.
+#
+# Copy this file to config/packages/ and add this to configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages/
+# ============================================================================
+#------------------------# s0tool template sensors. #------------------------#
+template:
+  # Only needed if the S0tool itself does not show your real meter reading
+  - sensor:
+      - name: "Water meter running total"
+        unique_id: water-meter-running-total_water_eng
+        state_class: total_increasing
+        unit_of_measurement: m³
+        device_class: water
+        icon: mdi:gauge
+        # 428.730 is an example starting reading: replace it with your own meter reading
+        state: "{{ (428.730 + states('sensor.water_meter_total') | float(0)) | round(3) }}"
+        availability: "{{ has_value('sensor.water_meter_total') }}"
+
+  - binary_sensor:
+      - name: s0tool update available
+        unique_id: s0tool_up_to_date_water_eng
+        state: >
+          {% set a = states('sensor.s0tool_version_github') %}
+          {% set b = states('sensor.s0tool_version') %}
+          {{ version(a) > version(b) }}
+        availability: "{{ has_value('sensor.s0tool_version_github') and has_value('sensor.s0tool_version') }}"
+        device_class: update
+
+sensor:
+  - platform: rest
+    resource: https://api.github.com/repos/huizebruin/s0tool/releases/latest
+    name: s0tool_version_github
+    unique_id: s0tool_github_version_water_eng
+    value_template: '{{ value_json.tag_name }}'
+    scan_interval: 3600
+
+utility_meter:
+  water_usage_per_quarter_hour:
+    source: sensor.water_meter_total
+    cycle: quarter-hourly
+    unique_id: waterquarter_water_eng
+  water_usage_per_hour:
+    source: sensor.water_meter_total
+    cycle: hourly
+    unique_id: waterhour_water_eng
+  water_usage_per_day:
+    source: sensor.water_meter_total
+    cycle: daily
+    unique_id: waterdaily_water_eng
+  water_usage_per_week:
+    source: sensor.water_meter_total
+    cycle: weekly
+    unique_id: waterweek_water_eng
+  water_usage_per_month:
+    source: sensor.water_meter_total
+    cycle: monthly
+    unique_id: watermonth_water_eng
+  water_usage_per_year:
+    source: sensor.water_meter_total
+    cycle: yearly
+    unique_id: wateryear_water_eng

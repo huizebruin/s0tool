@@ -339,28 +339,44 @@ tr:hover td { background: var(--surface); color: var(--text); }
 .sidebar-badges img { max-width: 140px; height: 22px; border-radius: 4px; vertical-align: middle; }
 
 /* ── Config grid (installation) ───────────────────────────────── */
-.config-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.config-grid.config-grid--standard { grid-template-columns: repeat(2, 1fr); } /* 4 cards: 2 x 2 */
-.config-card {
-  background: var(--bg3); border: 2px solid var(--border); border-radius: var(--radius);
-  padding: 1rem; text-align: center; cursor: pointer; transition: all var(--transition);
+.lang-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin: 1rem 0; }
+.lang-group { border: 1px solid var(--border); border-top: 4px solid var(--lang); border-radius: var(--radius); padding: 0.9rem; }
+.lang-group--en, .lang-badge--en { --lang: #1d4ed8; }
+.lang-group--nl, .lang-badge--nl { --lang: #c2410c; }
+.lang-group h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; font-size: 1.05rem; color: var(--text); }
+.lang-example { margin: 0.3rem 0 0.7rem; font-size: 0.85rem; overflow-wrap: anywhere; }
+.lang-badge {
+  display: inline-block; background: var(--lang); color: #fff; border-radius: 4px; padding: 1px 7px;
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 700; line-height: 1.5;
 }
+.config-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 1rem 0; }
+.config-card {
+  position: relative; display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem;
+  background: var(--bg3); border: 2px solid var(--border); border-radius: var(--radius);
+  font-family: var(--sans); cursor: pointer; transition: all var(--transition); overflow-wrap: anywhere;
+}
+.lang-group .config-card + .config-card { margin-top: 0.6rem; }
 .config-card:hover, .config-card.selected { border-color: var(--accent); }
 .config-card.selected { background: var(--accent-dim); }
-.config-card img { width: 100%; max-width: 110px; border-radius: 6px; margin-bottom: 0.6rem; aspect-ratio: 1; object-fit: contain; background: var(--bg2); }
-.config-card h5 { font-size: 0.85rem; color: var(--text); margin-bottom: 0.3rem; }
-.config-card p  { font-size: 0.78rem; margin: 0; }
-.config-card input[type="radio"] { display: none; }
-.config-card label { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); cursor: pointer; margin-top: 0.5rem; }
-.connect-btn-wrapper { display: flex; justify-content: center; margin: 1.5rem 0 1rem; }
-.hidden { display: none !important; }
-.special::after {
-  content: "Special"; background: #ff4757; color: #fff;
-  padding: 1px 5px; border-radius: 4px; font-size: 0.65em; font-family: var(--mono);
-  position: absolute; top: 5px; left: 22px;
+.config-card:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.config-card input[type="radio"] { position: absolute; top: 0.7rem; right: 0.7rem; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.config-card img { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 6px; object-fit: contain; background: #fff; }
+.cfg-body { flex: 1 1 auto; min-width: 0; }
+.cfg-title { display: block; padding-right: 1.6rem; font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+.cfg-title .lang-badge { margin-left: 0.4rem; }
+.cfg-use { display: block; margin: 0.1rem 0 0.4rem; font-size: 0.9rem; line-height: 1.35; color: var(--text); }
+.cfg-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.35rem; }
+.cfg-tag { font-size: 0.78rem; font-weight: 700; line-height: 1.3; padding: 1px 7px; border-radius: 5px; border: 1.5px solid var(--border); color: var(--text-dim); }
+.cfg-tag--water { border-color: var(--accent2); color: color-mix(in srgb, var(--accent2) 65%, var(--text)); background: color-mix(in srgb, var(--accent2) 12%, transparent); }
+.cfg-tag--kwh   { border-color: var(--accent3); color: color-mix(in srgb, var(--accent3) 60%, var(--text)); background: color-mix(in srgb, var(--accent3) 14%, transparent); }
+.cfg-note { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--text-dim); }
+.selected-config { margin: 0; text-align: center; }
+.selected-config strong { color: var(--text); }
+@media (max-width: 700px) {
+  .lang-columns, .config-grid { grid-template-columns: minmax(0, 1fr); }
 }
-body .special { display: none; }
-body.show-special .special { display: initial; }
+.connect-btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin: 1.5rem 0 1rem; }
+.hidden { display: none !important; }
 
 /* ── Info boxes ───────────────────────────────────────────────── */
 .tip-box {
@@ -475,7 +491,6 @@ body.show-special .special { display: initial; }
   .hero { padding: 2rem 1.2rem; }
   section { padding: 1.3rem 1.2rem; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .config-grid { grid-template-columns: repeat(2, 1fr); }
   .review-form-grid { grid-template-columns: 1fr; }
   #reviews-container { grid-template-columns: 1fr; }
   .review-filters { flex-direction: column; }
@@ -1379,53 +1394,6 @@ body.show-special .special { display: initial; }
 
 
 
-
-/* ── Config card extra info ───────────────────────────────────── */
-.config-card { display: flex; flex-direction: column; }
-body.show-special .config-card.special { display: flex; }
-.config-card img { margin-left: auto; margin-right: auto; }
-.config-info {
-  flex: 1 1 auto; margin-top: 0.7rem; padding-top: 0.7rem;
-  border-top: 1px solid var(--border); text-align: left;
-}
-.cfg-label { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
-.cfg-use { font-size: 0.95rem; font-weight: 800; color: var(--text); margin: 0.15rem 0 0.55rem; line-height: 1.3; }
-.cfg-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.5rem; }
-.cfg-tag {
-  font-family: var(--mono); font-size: 0.8rem; font-weight: 700; line-height: 1.3; padding: 2px 9px;
-  border-radius: 5px; border: 1.5px solid var(--border); color: var(--text-dim);
-}
-.cfg-tag--water { border-color: var(--accent2); color: color-mix(in srgb, var(--accent2) 65%, var(--text)); background: color-mix(in srgb, var(--accent2) 12%, transparent); }
-.cfg-tag--kwh   { border-color: var(--accent3); color: color-mix(in srgb, var(--accent3) 60%, var(--text)); background: color-mix(in srgb, var(--accent3) 14%, transparent); }
-.cfg-examples { margin: 0 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
-.cfg-note { font-size: 0.84rem; line-height: 1.4; color: var(--text); }
-.config-card label { margin-top: auto; padding-top: 0.6rem; }
-
-/* Special configurations: same layout as the standard ones (2 per row, 1 per row on small phones) */
-#special-configurations .config-grid { grid-template-columns: repeat(2, 1fr); }
-#special-configurations .config-card { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 420px) {
-  #special-configurations .config-grid { grid-template-columns: 1fr; }
-}
-
-.config-card p { font-size: 0.88rem; color: var(--text-dim); }
-.config-card label { font-size: 0.85rem; font-weight: 700; }
-
-/* ── Config cards: readable sans-serif instead of Space Mono ─── */
-.config-card h5 { font-family: var(--sans); font-size: 1rem; font-weight: 700; }
-.config-card p { font-family: var(--sans); font-size: 0.92rem; }
-.config-card label { font-family: var(--sans); font-size: 0.9rem; font-weight: 700; }
-.cfg-label { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: .06em; }
-.cfg-use { font-family: var(--sans); font-size: 1rem; font-weight: 800; }
-.cfg-tag { font-family: var(--sans); font-size: 0.85rem; font-weight: 700; letter-spacing: .01em; }
-.cfg-examples { font-family: var(--sans); font-size: 0.92rem; font-weight: 500; }
-.cfg-note { font-family: var(--sans); font-size: 0.88rem; font-weight: 500; }
-
-/* Standard configurations (4 cards): 2 per row, 1 per row on small phones. min-width:0 stops long text from widening the page */
-.config-grid--standard .config-card { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 420px) {
-  .config-grid.config-grid--standard { grid-template-columns: 1fr; }
-}
 
 /* Links inside running text are underlined so they are not distinguished by colour alone (WCAG 1.4.1) */
 main p a:not(.btn), main li a:not(.btn):not(.wiki-card), main .faq-a a, .custom-footer a {
